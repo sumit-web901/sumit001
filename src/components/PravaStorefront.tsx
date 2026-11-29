@@ -114,7 +114,7 @@ const INITIAL_PRODUCTS: Product[] = [
     reviewCount: 148,
     shortDesc: 'Signature delicate, snow-white flattened rice from Bihar with natural sweetness and melt-in-mouth softness.',
     description: 'Harvested from traditional Sonachur paddy farms in Bihar, our Royal Sonachur Chura is gently steamed and beaten to thin, feather-light flakes ideal for Dahi-Chura breakfasts and festive platters.',
-    images: ['/images/file_00000000ed1881fa9303b72c0bf4b6a4.png', '/images/file_00000000ed1881fa9303b72c0bf4b6a4.png', '/images/file_00000000ed1881fa9303b72c0bf4b6a4.png'],
+    images: ['/images/file_000000007bdc82118a52dcd5eb501a5e.png', '/images/file_000000007bdc82118a52dcd5eb501a5e.png', '/images/file_000000007bdc82118a52dcd5eb501a5e.png'],
     variants: [
       { weight: '250g', mrp: 115, price: 95, stock: 64 },
       { weight: '500g', mrp: 220, price: 179, stock: 85 },
@@ -137,7 +137,7 @@ const INITIAL_PRODUCTS: Product[] = [
     reviewCount: 112,
     shortDesc: 'Aromatic Katarni flattened rice celebrated for its sweet floral fragrance and uniform fine flakes.',
     description: 'Crafted from select aromatic Katarni paddy grown in the Rohtas belt of Bihar. Every flake carries the signature scent of Katarni grain.',
-    images: ['/file_00000000ed1881fa9303b72c0bf4b6a4.png', '/images/file_00000000ed1881fa9303b72c0bf4b6a4.png', '/images/file_00000000ed1881fa9303b72c0bf4b6a4.png'],
+    images: ['/images/file_000000007bdc82118a52dcd5eb501a5e.png', '/images/file_000000007bdc82118a52dcd5eb501a5e.png', '/images/file_000000007bdc82118a52dcd5eb501a5e.png'],
     variants: [
       { weight: '250g', mrp: 125, price: 105, stock: 50 },
       { weight: '500g', mrp: 240, price: 195, stock: 70 },
@@ -160,7 +160,7 @@ const INITIAL_PRODUCTS: Product[] = [
     reviewCount: 95,
     shortDesc: 'Crisp slow-roasted flattened rice tossed with roasted peanuts, curry leaves, black salt, and mild spices.',
     description: 'Prepared in small hygienic batches using cold-pressed groundnut oil, crispy peanuts, fresh curry leaves, and homestead spices.',
-    images: ['/images/file_00000000ed1881fa9303b72c0bf4b6a4.png', '/images/file_00000000ed1881fa9303b72c0bf4b6a4.png'],
+    images: ['/file_000000007bdc82118a52dcd5eb501a5e.png', '/images/file_000000007bdc82118a52dcd5eb501a5e.png'],
     variants: [
       { weight: '250g', mrp: 140, price: 115, stock: 90 },
       { weight: '500g', mrp: 265, price: 215, stock: 48 },
@@ -183,7 +183,7 @@ const INITIAL_PRODUCTS: Product[] = [
     reviewCount: 84,
     shortDesc: '12-month naturally aged slender aromatic Bihar rice that cooks fluffy, fragrant, and non-sticky.',
     description: 'Aged for a full year to enhance grain elongation and natural sweetness. Ideal for daily dal-chawal, festive pulao, and kheer.',
-    images: ['/images/file_00000000ed1881fa9303b72c0bf4b6a4.png', '/imagesfile_00000000ed1881fa9303b72c0bf4b6a4.png'],
+    images: ['/images/file_000000007bdc82118a52dcd5eb501a5e.png', '/file_000000007bdc82118a52dcd5eb501a5e.png'],
     variants: [
       { weight: '500g', mrp: 160, price: 135, stock: 55 },
       { weight: '1kg', mrp: 310, price: 259, stock: 74 },
@@ -206,7 +206,7 @@ const INITIAL_PRODUCTS: Product[] = [
     reviewCount: 73,
     shortDesc: 'High-protein traditional Bihar roasted Bengal gram flour stone-ground slowly for rich nutty flavor.',
     description: 'Sand-roasted desi chana slowly stone-ground to retain fiber, natural plant protein, and toasted aroma for sattu sharbat and litti.',
-    images: ['/images/traditional_pantry.jpg', '/images/hero.jpg'],
+    images: ['/file_000000007bdc82118a52dcd5eb501a5e.png', '/images/file_000000007bdc82118a52dcd5eb501a5e.png'],
     variants: [
       { weight: '250g', mrp: 110, price: 89, stock: 60 },
       { weight: '500g', mrp: 205, price: 169, stock: 92 },
@@ -229,7 +229,7 @@ const INITIAL_PRODUCTS: Product[] = [
     reviewCount: 61,
     shortDesc: 'Jumbo 5-Suta+ snow-white fox nuts harvested from Mithila ponds — crisp, light, and guilt-free.',
     description: 'Sourced directly from farming collectives in Darbhanga and Madhubani, hand-sorted for bold white crisp pops.',
-    images: ['/images/file_00000000ed1881fa9303b72c0bf4b6a4.png', '/images/file_00000000ed1881fa9303b72c0bf4b6a4.png'],
+    images: ['/images/file_000000007bdc82118a52dcd5eb501a5e.png', '/images/file_000000007bdc82118a52dcd5eb501a5e.png'],
     variants: [
       { weight: '250g', mrp: 340, price: 279, stock: 45 },
       { weight: '500g', mrp: 650, price: 529, stock: 22 },
