@@ -440,7 +440,7 @@ export default function PravaStorefront() {
               <path d="M24 19C20.5 16.5 19.5 12.5 22 9.5C25 11.5 25.5 15.5 24 19Z" fill="#E5B44B" />
             </svg>
             <div>
-              <div className="font-display text-xl font-bold text-forest-800 leading-none">Prava Farms</div>
+              <div className="font-display text-xl font-bold text-forest-1000 leading-none">Prava Farms</div>
               <div className="text-[10px] uppercase tracking-[0.16em] text-forest-500 font-semibold mt-0.5">Pure  Authentic  Natural</div>
             </div>
           </button>
