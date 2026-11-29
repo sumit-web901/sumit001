@@ -602,7 +602,7 @@ export default function PravaStorefront() {
                 const vIdx = selectedWeights[p.id] ?? (p.variants.length > 1 ? 1 : 0);
                 return (
                   <div key={p.id} className="bg-white rounded-2xl border border-stone-200 overflow-hidden flex flex-col">
-                    <img src={p.images[0]} alt={p.name} onClick={() => { setActiveProductId(p.id); setRoute('product'); }} className="w-full aspect-[4/3] object-cover cursor-pointer" />
+                    <img src={p.images[0]} alt={p.name} onClick={() => { setActiveProductId(p.id); setRoute('product'); }} className="w-full aspect-[4/3] object-contain bg-cream p-2 cursor-pointer" />
                     <div className="p-5 flex-1 flex flex-col">
                       <span className="text-xs font-semibold text-forest-600">{p.category}</span>
                       <h3 onClick={() => { setActiveProductId(p.id); setRoute('product'); }} className="font-display text-lg font-bold text-stone-900 mt-1 cursor-pointer">{p.name}</h3>
@@ -629,7 +629,7 @@ export default function PravaStorefront() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <button type="button" onClick={() => setRoute('shop')} className="text-sm font-semibold text-forest-700 mb-6">← Back to Shop</button>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-              <img src={activeProduct.images[0]} alt={activeProduct.name} className="w-full rounded-3xl aspect-[4/3] object-cover border border-stone-200" />
+              <img src={activeProduct.images[0]} alt={activeProduct.name} className="w-full rounded-3xl aspect-[4/3] object-contain bg-cream p-4 border border-stone-200" />
               <div className="space-y-4">
                 <span className="text-xs font-bold uppercase text-forest-600">{activeProduct.category}</span>
                 <h1 className="font-display text-3xl font-bold text-stone-900">{activeProduct.name}</h1>
