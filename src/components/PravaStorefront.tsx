@@ -548,7 +548,7 @@ export default function PravaStorefront() {
                     const vIdx = selectedWeights[p.id] ?? (p.variants.length > 1 ? 1 : 0);
                     return (
                       <div key={p.id} className="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs flex flex-col">
-                        <img src={p.images[0]} alt={p.name} onClick={() => { setActiveProductId(p.id); setRoute('product'); }} className="w-full aspect-[4/3] object-cover cursor-pointer" />
+                        <img src={p.images[0]} alt={p.name} onClick={() => { setActiveProductId(p.id); setRoute('product'); }} className="w-full aspect-[4/3] object-contain bg-cream p-2 cursor-pointer" />
                         <div className="p-5 flex-1 flex flex-col">
                           <div className="flex items-center justify-between text-xs">
                             <span className="text-forest-600 font-semibold">{p.category}</span>
