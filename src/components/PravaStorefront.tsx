@@ -840,6 +840,23 @@ export default function PravaStorefront() {
                 <option value="razorpay">UPI / GPay / PhonePe / Card (Razorpay)</option>
               </select>
             </div>
+            {payError && (
+              <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium">
+                {payError}
+              </div>
+            )}
+            <button
+              type="submit"
+              disabled={paying}
+              className="w-full py-3.5 rounded-xl bg-forest-700 hover:bg-forest-800 disabled:opacity-50 text-white font-bold text-sm inline-flex items-center justify-center gap-2"
+            >
+              <Lock className="w-4 h-4" />
+              {paying
+                ? 'Opening Razorpay...'
+                : checkout.paymentMethod === 'cod'
+                  ? `Confirm COD Order · ${formatINR(totals.total)}`
+                  : `Pay ${formatINR(totals.total)} with Razorpay`}
+            </button>
             <button type="submit" className="w-full py-3.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white font-bold text-sm inline-flex items-center justify-center gap-2">
               <Lock className="w-4 h-4" /> Confirm Order · {formatINR(totals.total)}
             </button>
