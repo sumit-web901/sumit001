@@ -92,7 +92,7 @@ interface Order {
 }
 
 const CATEGORIES = [
-  { id: 'Chuda / Flattened Rice', label: 'Chuda / Flattened Rice', tagline: 'Aromatic Bhagalpur & Rohtas poha', img: '/images/katarni_chuda.jpg' },
+  { id: 'Chuda / Flattened Rice', label: 'Chuda / Flattened Rice', tagline: 'Aromatic Sonachur Special Poha', img: '/images/katarni_chuda.jpg' },
   { id: 'Sonachur Chura', label: 'Sonachur Chura', tagline: 'Delicate ivory heirloom flattened rice', img: '/images/sonachur.jpg' },
   { id: 'Fry Chuda', label: 'Fry Chuda', tagline: 'Crisp roasted Bihar tea-time snacks', img: '/images/fry_chuda.jpg' },
   { id: 'Premium Rice', label: 'Premium Rice', tagline: 'Aged Katarni & Govindbhog grains', img: '/images/premium_rice.jpg' },
@@ -888,9 +888,9 @@ export default function PravaStorefront() {
           </div>
           <div className="space-y-1.5">
             <div className="font-semibold text-white">Contact</div>
-            <div className="flex items-center gap-2"><MapPin className="w-4 h-4 text-gold-400" /> Boring Road, Patna, Bihar 800001</div>
-            <div className="flex items-center gap-2"><Phone className="w-4 h-4 text-gold-400" /> +91 612 400 8820</div>
-            <div className="flex items-center gap-2"><Mail className="w-4 h-4 text-gold-400" /> care@pravafarms.in</div>
+            <div className="flex items-center gap-2"><MapPin className="w-4 h-4 text-gold-400" /> Sasaram, Rohtas, Bihar 821115</div>
+            <div className="flex items-center gap-2"><Phone className="w-4 h-4 text-gold-400" /> +91 787 053 1002</div>
+            <div className="flex items-center gap-2"><Mail className="w-4 h-4 text-gold-400" /> pravafarms.gmail.com</div>
           </div>
           <div className="text-xs text-stone-400 md:text-right flex flex-col justify-end">
             <p>© 2026 Prava Farms Agro Foods Pvt. Ltd. All rights reserved.</p>
