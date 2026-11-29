@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FAF7F0;
+  color: #1A241E;
+}
+
+.font-display {
+  font-family: var(--font-playfair), Georgia, serif;
+}
