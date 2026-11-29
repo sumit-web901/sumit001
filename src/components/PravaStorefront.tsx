@@ -114,7 +114,7 @@ const INITIAL_PRODUCTS: Product[] = [
     reviewCount: 148,
     shortDesc: 'Signature delicate, snow-white flattened rice from Bihar with natural sweetness and melt-in-mouth softness.',
     description: 'Harvested from traditional Sonachur paddy farms in Bihar, our Royal Sonachur Chura is gently steamed and beaten to thin, feather-light flakes ideal for Dahi-Chura breakfasts and festive platters.',
-    images: ['/images/sonachur.jpg', '/images/hero.jpg', '/images/katarni_chuda.jpg'],
+    images: ['/images/file_00000000ed1881fa9303b72c0bf4b6a4.png', '/images/file_00000000ed1881fa9303b72c0bf4b6a4.png', '/images/file_00000000ed1881fa9303b72c0bf4b6a4.png'],
     variants: [
       { weight: '250g', mrp: 115, price: 95, stock: 64 },
       { weight: '500g', mrp: 220, price: 179, stock: 85 },
