@@ -160,7 +160,7 @@ const INITIAL_PRODUCTS: Product[] = [
     reviewCount: 95,
     shortDesc: 'Crisp slow-roasted flattened rice tossed with roasted peanuts, curry leaves, black salt, and mild spices.',
     description: 'Prepared in small hygienic batches using cold-pressed groundnut oil, crispy peanuts, fresh curry leaves, and homestead spices.',
-    images: ['/file_000000007bdc82118a52dcd5eb501a5e.png', '/images/file_000000007bdc82118a52dcd5eb501a5e.png'],
+    images: ['/images/file_000000007bdc82118a52dcd5eb501a5e.png', '/images/file_000000007bdc82118a52dcd5eb501a5e.png'],
     variants: [
       { weight: '250g', mrp: 140, price: 115, stock: 90 },
       { weight: '500g', mrp: 265, price: 215, stock: 48 },
@@ -206,7 +206,7 @@ const INITIAL_PRODUCTS: Product[] = [
     reviewCount: 73,
     shortDesc: 'High-protein traditional Bihar roasted Bengal gram flour stone-ground slowly for rich nutty flavor.',
     description: 'Sand-roasted desi chana slowly stone-ground to retain fiber, natural plant protein, and toasted aroma for sattu sharbat and litti.',
-    images: ['/file_000000007bdc82118a52dcd5eb501a5e.png', '/images/file_000000007bdc82118a52dcd5eb501a5e.png'],
+    images: ['/images/file_000000007bdc82118a52dcd5eb501a5e.png', '/images/file_000000007bdc82118a52dcd5eb501a5e.png'],
     variants: [
       { weight: '250g', mrp: 110, price: 89, stock: 60 },
       { weight: '500g', mrp: 205, price: 169, stock: 92 },
