@@ -629,7 +629,7 @@ export default function PravaStorefront() {
               </div>
             </section>
           </div>
-        )}
+        
  {/* Categories */}
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
               <div className="flex items-end justify-between mb-8">
@@ -652,7 +652,7 @@ export default function PravaStorefront() {
                 ))}
               </div>
             </section>
-        
+            )}
         {route === 'shop' && (
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <h1 className="font-display text-3xl font-bold text-stone-900 mb-6">Shop All Products</h1>
