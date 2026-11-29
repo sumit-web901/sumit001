@@ -607,7 +607,6 @@ export default function PravaStorefront() {
                       <span className="mt-2 text-xs font-semibold text-forest-700 inline-flex items-center gap-1">Explore <ChevronRight className="w-3.5 h-3.5" /></span>
                     </div>
                   </button>
-                ))}
               </div>
             </section>
             )} 
