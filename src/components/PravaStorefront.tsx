@@ -297,9 +297,10 @@ export default function PravaStorefront() {
   const [appliedCoupon, setAppliedCoupon] = useState('');
 
   const [checkout, setCheckout] = useState({
-    name: '', mobile: '', email: '', house: '', street: '', landmark: '', city: '', state: 'Bihar', pin: '', type: 'Home', paymentMethod: 'cod',
-  });
+    name: '', mobile: '', email: '', house: '', street: '', landmark: '', city: '', state: 'Bihar', pin: '', type: 'Home', paymentMethod: 'cod',});
   const [lastOrder, setLastOrder] = useState<Order | null>(null);
+  const [paying, setPaying] = useState(false);
+  const [payError, setPayError] = useState('');
   const [trackId, setTrackId] = useState('PF-2026-1042');
   const [trackMobile, setTrackMobile] = useState('9835012345');
   const [trackedOrder, setTrackedOrder] = useState<Order | null>(INITIAL_ORDERS[0]);
@@ -379,9 +380,7 @@ export default function PravaStorefront() {
     return [...list].sort((a, b) => b.popularity - a.popularity);
   }, [products, categoryFilter, searchQuery, sortBy]);
 
-  function placeOrder(e: React.FormEvent) {
-    e.preventDefault();
-    const orderId = `PF-2026-${1045 + orders.length}`;
+  function finalizeOrder(orderId: string, methodLabel: string, paymentStatus: string) {
     const newOrder: Order = {
       id: orderId,
       date: new Date().toISOString().slice(0, 10),
@@ -399,8 +398,8 @@ export default function PravaStorefront() {
       couponDiscount: totals.couponDiscount,
       shipping: totals.shipping,
       total: totals.total,
-      paymentMethod: checkout.paymentMethod === 'cod' ? 'Cash on Delivery' : 'Razorpay UPI / Card',
-      paymentStatus: checkout.paymentMethod === 'cod' ? 'Pending (COD)' : 'Verified (Test Mode)',
+      paymentMethod: methodLabel,
+      paymentStatus,
       status: 'Order Confirmed',
       estimatedDelivery: '3–5 Business Days',
     };
@@ -413,6 +412,78 @@ export default function PravaStorefront() {
     setAppliedCoupon('');
     setRoute('confirmation');
     notify(`Order ${orderId} confirmed!`);
+  }
+
+  async function placeOrder(e: React.FormEvent) {
+    e.preventDefault();
+    setPayError('');
+
+    if (checkout.paymentMethod === 'cod') {
+      const orderId = `PF-2026-${1045 + orders.length}`;
+      finalizeOrder(orderId, 'Cash on Delivery', 'Pending (COD)');
+      return;
+    }
+
+    setPaying(true);
+    try {
+      const res = await fetch('/api/razorpay/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          amountPaise: Math.round(totals.total * 100),
+          customer: { name: checkout.name, email: checkout.email, mobile: checkout.mobile },
+          address: {
+            house: checkout.house, street: checkout.street, landmark: checkout.landmark,
+            city: checkout.city, state: checkout.state, pin: checkout.pin, type: checkout.type,
+          },
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not initialize Razorpay order');
+
+      const win = window as unknown as {
+        Razorpay?: new (opts: Record<string, unknown>) => {
+          open: () => void;
+          on: (ev: string, cb: (r: { error?: { description?: string } }) => void) => void;
+        };
+      };
+      if (!win.Razorpay) throw new Error('Razorpay checkout script is still loading. Please try again.');
+
+      const rzp = new win.Razorpay({
+        key: data.keyId,
+        amount: data.amount,
+        currency: data.currency,
+        name: 'Prava Farms',
+        description: 'Prava Farms Order',
+        order_id: data.razorpayOrderId,
+        prefill: { name: checkout.name, email: checkout.email, contact: checkout.mobile },
+        theme: { color: '#1B4332' },
+        handler: async (response: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
+          const vRes = await fetch('/api/razorpay/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(response),
+          });
+          const vData = await vRes.json();
+          if (vRes.ok && vData.verified) {
+            finalizeOrder(vData.orderNumber || data.razorpayOrderId, 'Razorpay (UPI / Card)', 'Verified (Paid)');
+          } else {
+            setPayError(vData.error || 'Payment verification failed. Please contact support if amount was deducted.');
+          }
+          setPaying(false);
+        },
+        modal: { ondismiss: () => setPaying(false) },
+      });
+
+      rzp.on('payment.failed', (resp) => {
+        setPayError(resp.error?.description || 'Payment failed. Please try again or choose Cash on Delivery.');
+        setPaying(false);
+      });
+      rzp.open();
+    } catch (err: unknown) {
+      setPayError(err instanceof Error ? err.message : 'Unable to start payment.');
+      setPaying(false);
+    }
   }
 
   const activeProduct = products.find(p => p.id === activeProductId) || products[0];
