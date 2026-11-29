@@ -441,7 +441,7 @@ export default function PravaStorefront() {
             </svg>
             <div>
               <div className="font-display text-xl font-bold text-forest-1000 leading-none">Prava Farms</div>
-              <div className="text-[10px] uppercase tracking-[0.16em] text-forest-500 font-semibold mt-0.5">Pure  Authentic  Natural</div>
+              <div className="text-[10px] uppercase tracking-[0.16em] text-forest-500 font-semibold mt-0.5"> WOW IN TASTE </div>
             </div>
           </button>
 
