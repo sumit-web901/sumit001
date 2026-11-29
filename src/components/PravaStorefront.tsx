@@ -116,9 +116,9 @@ const INITIAL_PRODUCTS: Product[] = [
     description: 'Harvested from traditional Sonachur paddy farms in Bihar, our Royal Sonachur Chura is gently steamed and beaten to thin, feather-light flakes ideal for Dahi-Chura breakfasts and festive platters.',
     images: ['/images/file_000000007bdc82118a52dcd5eb501a5e.png', '/images/file_000000005ed4820a96b53848cefecb1d.png', '/images/file_000000007bdc82118a52dcd5eb501a5e.png'],
     variants: [
-      { weight: '250g', mrp: 115, price: 95, stock: 64 },
-      { weight: '500g', mrp: 220, price: 179, stock: 85 },
-      { weight: '1kg', mrp: 420, price: 339, stock: 42 },
+      { weight: '250g', mrp: 115, price: 195, stock: 64 },
+      { weight: '500g', mrp: 220, price: 279, stock: 85 },
+      { weight: '1kg', mrp: 420, price: 469, stock: 42 },
     ],
     features: ['Single-origin Bihar Sonachur paddy', 'Zero polishing or chemical whitener', 'Triple-cleaned moisture-lock pouch', 'Ideal for Dahi-Chura & poha'],
     ingredients: '100% Natural Sonachur Flattened Rice.',
