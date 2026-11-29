@@ -675,7 +675,7 @@ export default function PravaStorefront() {
                 <div className="lg:col-span-8 space-y-3">
                   {cart.map((item, idx) => (
                     <div key={`${item.productId}-${item.weight}`} className="bg-white rounded-2xl p-4 border border-stone-200 flex items-center gap-4">
-                      <img src={item.img} alt={item.name} className="w-20 h-16 rounded-xl object-cover" />
+                      <img src={item.img} alt={item.name} className="w-20 h-16 rounded-xl object-contain bg-cream p-1" />
                       <div className="flex-1">
                         <div className="font-bold text-stone-900">{item.name}</div>
                         <div className="text-xs text-stone-500">{item.weight} · {formatINR(item.price)}</div>
