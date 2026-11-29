@@ -879,6 +879,34 @@ export default function PravaStorefront() {
                     );
                   })}
                 </div>
+                {/* Live Delivery Map */}
+                <div className="pt-2 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                    <div className="text-stone-700">
+                      <span className="font-semibold text-forest-800">Dispatched from:</span> Patna, Bihar →{' '}
+                      <span className="font-semibold text-stone-900">
+                        {trackedOrder.address.city}, {trackedOrder.address.state} ({trackedOrder.address.pin})
+                      </span>
+                    </div>
+                    <a
+                      href={`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent('Patna, Bihar, India')}&destination=${encodeURIComponent(`${trackedOrder.address.street}, ${trackedOrder.address.city}, ${trackedOrder.address.state} ${trackedOrder.address.pin}`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-semibold text-forest-700 hover:underline inline-flex items-center gap-1"
+                    >
+                      <MapPin className="w-3.5 h-3.5" /> View Route in Google Maps
+                    </a>
+                  </div>
+                  <div className="rounded-2xl overflow-hidden border border-stone-200 h-64 sm:h-72 bg-cream">
+                    <iframe
+                      title="Order Delivery Location Map"
+                      className="w-full h-full border-0"
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      src={`https://maps.google.com/maps?q=${encodeURIComponent(`${trackedOrder.address.street}, ${trackedOrder.address.city}, ${trackedOrder.address.state} ${trackedOrder.address.pin}`)}&t=&z=13&ie=UTF8&iwloc=&output=embed`}
+                    />
+                  </div>
+                </div>
               </div>
             )}
           </div>
