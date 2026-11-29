@@ -611,28 +611,7 @@ export default function PravaStorefront() {
             </section>
             )} 
             
-             {/* Categories */}
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-              <div className="flex items-end justify-between mb-8">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-widest text-forest-600">Curated Collections</span>
-                  <h2 className="font-display text-3xl font-bold text-stone-900 mt-1">Shop by Category</h2>
-                </div>
-                <button type="button" onClick={() => { setCategoryFilter('All'); setRoute('shop'); }} className="text-sm font-semibold text-forest-700">View All →</button>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-                {CATEGORIES.map(c => (
-                  <button key={c.id} type="button" onClick={() => { setCategoryFilter(c.id); setRoute('shop'); }} className="text-left bg-white rounded-2xl border border-stone-200 overflow-hidden hover:shadow-md transition">
-                    <img src={c.img} alt={c.label} className="w-full aspect-[4/3] object-cover" />
-                    <div className="p-4">
-                      <h3 className="font-display text-base font-bold text-stone-900">{c.label}</h3>
-                      <p className="text-xs text-stone-500 mt-1">{c.tagline}</p>
-                      <span className="mt-2 text-xs font-semibold text-forest-700 inline-flex items-center gap-1">Explore <ChevronRight className="w-3.5 h-3.5" /></span>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </section>
+           
 
             {/* Bestsellers */}
             <section className="bg-white border-y border-stone-200 py-14">
