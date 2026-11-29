@@ -441,7 +441,7 @@ export default function PravaStorefront() {
             </svg>
             <div>
               <div className="font-display text-xl font-bold text-forest-800 leading-none">Prava Farms</div>
-              <div className="text-[10px] uppercase tracking-[0.16em] text-forest-500 font-semibold mt-0.5">Taste of Tradition</div>
+              <div className="text-[10px] uppercase tracking-[0.16em] text-forest-500 font-semibold mt-0.5">Pure  Authentic  Natural</div>
             </div>
           </button>
 
@@ -485,7 +485,7 @@ export default function PravaStorefront() {
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div className="lg:col-span-6 space-y-6">
                   <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-gold-400 text-xs font-semibold uppercase">
-                    <Sprout className="w-3.5 h-3.5" /> Authentic Bihar Farm Harvest
+                    <Sprout className="w-3.5 h-3.5" /> Authentic Bihar Taste
                   </div>
                   <h1 className="font-display text-4xl sm:text-5xl font-bold leading-tight">Bringing the Taste of Tradition to Your Home</h1>
                   <p className="text-forest-100 text-base sm:text-lg leading-relaxed">
@@ -506,8 +506,8 @@ export default function PravaStorefront() {
                     <div className="absolute bottom-4 left-4 bg-white/95 text-stone-900 rounded-2xl px-4 py-3 shadow-lg flex items-center gap-3">
                       <div className="w-9 h-9 rounded-full bg-forest-100 text-forest-700 flex items-center justify-center"><Award className="w-5 h-5" /></div>
                       <div>
-                        <div className="text-xs font-bold text-forest-800">Direct from Bihar Farming Belts</div>
-                        <div className="text-[11px] text-stone-500">Bhagalpur · Rohtas · Mithila · Patna</div>
+                        <div className="text-xs font-bold text-forest-800">Direct from Kaimur Hills </div>
+                        <div className="text-[11px] text-stone-500">Sasaram · Rohtas · Kaimur · Patna</div>
                       </div>
                     </div>
                   </div>
