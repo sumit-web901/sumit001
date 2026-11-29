@@ -286,7 +286,9 @@ export default function PravaStorefront() {
 
   const [selectedWeights, setSelectedWeights] = useState<Record<string, number>>({});
   const [activeProductId, setActiveProductId] = useState<string>(INITIAL_PRODUCTS[0].id);
-  const [pdpQty, setPdpQty] = useState(1);
+  const [pdpQty, setPdpQty] = useState(1); 
+  const [pdpImgIdx, setPdpImgIdx] = useState(0);
+  useEffect(() => { setPdpImgIdx(0); }, [activeProductId]);
 
   const [categoryFilter, setCategoryFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -629,7 +631,47 @@ export default function PravaStorefront() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <button type="button" onClick={() => setRoute('shop')} className="text-sm font-semibold text-forest-700 mb-6">← Back to Shop</button>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-              <img src={activeProduct.images[0]} alt={activeProduct.name} className="w-full rounded-3xl aspect-[4/3] object-contain bg-cream p-4 border border-stone-200" />
+             <div className="space-y-3">
+                <div className="relative rounded-3xl overflow-hidden border border-stone-200 bg-cream">
+                  <img
+                    src={activeProduct.images[pdpImgIdx] || activeProduct.images[0]}
+                    alt={activeProduct.name}
+                    className="w-full aspect-[4/3] object-contain p-4"
+                  />
+                  {activeProduct.images.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setPdpImgIdx((pdpImgIdx - 1 + activeProduct.images.length) % activeProduct.images.length)}
+                        className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white shadow text-forest-800 text-xl font-bold flex items-center justify-center"
+                      >
+                        ‹
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPdpImgIdx((pdpImgIdx + 1) % activeProduct.images.length)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white shadow text-forest-800 text-xl font-bold flex items-center justify-center"
+                      >
+                        ›
+                      </button>
+                    </>
+                  )}
+                </div>
+                {activeProduct.images.length > 1 && (
+                  <div className="flex gap-2.5 overflow-x-auto pb-1">
+                    {activeProduct.images.map((img, i) => (
+                      <button
+                        key={`${img}-${i}`}
+                        type="button"
+                        onClick={() => setPdpImgIdx(i)}
+                        className={`w-20 h-16 rounded-xl overflow-hidden border-2 bg-cream p-1 shrink-0 transition ${i === pdpImgIdx ? 'border-forest-700' : 'border-stone-200 opacity-70 hover:opacity-100'}`}
+                      >
+                        <img src={img} alt={`${activeProduct.name} ${i + 1}`} className="w-full h-full object-contain" />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
               <div className="space-y-4">
                 <span className="text-xs font-bold uppercase text-forest-600">{activeProduct.category}</span>
                 <h1 className="font-display text-3xl font-bold text-stone-900">{activeProduct.name}</h1>
