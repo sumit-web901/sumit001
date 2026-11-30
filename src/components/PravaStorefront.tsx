@@ -249,8 +249,6 @@ const INITIAL_COUPONS: Coupon[] = [
   { id: 'c2', code: 'BIHAR50', type: 'fixed', value: 50, minOrder: 499, expiry: '2027-03-31', active: true },
 ];
 
-const INITIAL_ORDERS: Order[] = [
-  {
     const INITIAL_ORDERS: Order[] = [];
  
 function formatINR(n: number) {
