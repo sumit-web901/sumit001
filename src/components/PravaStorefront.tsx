@@ -251,23 +251,7 @@ const INITIAL_COUPONS: Coupon[] = [
 
 const INITIAL_ORDERS: Order[] = [
   {
-    id: 'PF-2026-1042',
-    date: '2026-11-24',
-    customerName: 'Ananya Sinha',
-    mobile: '9835012345',
-    email: 'ananya.sinha@example.com',
-    address: { house: 'Flat 402, Green Park', street: 'Boring Road', landmark: 'Near AN College', city: 'Patna', state: 'Bihar', pin: '800001', type: 'Home' },
-    items: [{ productId: 'pf-sonachur-chura', name: 'Royal Sonachur Chura', weight: '1kg', qty: 2, price: 339, mrp: 420, img: '/images/sonachur.jpg' }],
-    subtotal: 678,
-    productDiscount: 162,
-    couponCode: 'PRAVA10',
-    couponDiscount: 68,
-    shipping: 0,
-    total: 610,
-    paymentMethod: 'UPI (Razorpay)',
-    paymentStatus: 'Verified (Paid)',
-    status: 'Shipped',
-    estimatedDelivery: '2026-11-30',
+    const INITIAL_ORDERS: Order[] = [];
   },
 ];
 
@@ -302,9 +286,9 @@ export default function PravaStorefront() {
   const [lastOrder, setLastOrder] = useState<Order | null>(null);
   const [paying, setPaying] = useState(false);
   const [payError, setPayError] = useState('');
-  const [trackId, setTrackId] = useState('PF-2026-1042');
-  const [trackMobile, setTrackMobile] = useState('9835012345');
-  const [trackedOrder, setTrackedOrder] = useState<Order | null>(INITIAL_ORDERS[0]);
+  const [trackId, setTrackId] = useState('');
+const [trackMobile, setTrackMobile] = useState('');
+const [trackedOrder, setTrackedOrder] = useState<Order | null>(null);
 
   const [adminAuthed, setAdminAuthed] = useState(false);
   const [adminTab, setAdminTab] = useState<'overview' | 'products' | 'orders' | 'coupons'>('overview');
@@ -323,6 +307,27 @@ export default function PravaStorefront() {
     } catch {}
   }, [cart]);
 
+  useEffect(() => {
+    try {
+      const savedOrders = localStorage.getItem('prava_farms_next_orders');
+      if (savedOrders) {
+        const parsed: Order[] = JSON.parse(savedOrders);
+        setOrders(parsed);
+        if (parsed.length > 0) {
+          setTrackedOrder(parsed[0]);
+          setTrackId(parsed[0].id);
+          setTrackMobile(parsed[0].mobile);
+        }
+      }
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('prava_farms_next_orders', JSON.stringify(orders));
+    } catch {}
+  }, [orders]);
+  
   function notify(msg: string) {
     setToast(msg);
     setTimeout(() => setToast(null), 3000);
