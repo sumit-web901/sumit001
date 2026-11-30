@@ -1013,7 +1013,6 @@ export default function PravaStorefront() {
 
         {(route === 'story' || route === 'quality' || route === 'contact') && (
             </div>
-          </div>
         )}
       </main>
 
