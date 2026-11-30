@@ -18,9 +18,11 @@ interface Props {
   orders: AccountOrder[];
   onTrack: (orderId: string) => void;
   onCheckout: () => void;
+  onLogout?: () => void;
+}
 }
 
-export default function CustomerAccount({ orders, onTrack, onCheckout }: Props) {
+export default function CustomerAccount({ orders, onTrack, onCheckout, onLogout }: Props) {
   const supabase = useMemo(() => {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -193,7 +195,7 @@ export default function CustomerAccount({ orders, onTrack, onCheckout }: Props) 
               <p className="text-xs text-stone-500">Signed in via {user.provider} · {user.email || user.phone}</p>
             </div>
           </div>
-          <button type="button" onClick={() => { supabase?.auth.signOut(); setUser(null); setOtpSent(false); setOtp(''); }} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-stone-300 text-xs font-semibold hover:bg-stone-50">
+          <button type="button" onClick={() => { supabase?.auth.signOut(); setUser(null); setOtpSent(false); setOtp(''); onLogout?.(); }} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-stone-300 text-xs font-semibold hover:bg-stone-50">
             <LogOut className="w-4 h-4" /> Logout
           </button>
         </div>
