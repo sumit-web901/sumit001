@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { createClient } from '@supabase/supabase-js';
 import { Mail, Phone, MessageCircle, LogOut, User, Package, CheckCircle2 } from 'lucide-react';
 
@@ -43,6 +43,34 @@ export default function CustomerAccount({ orders, onTrack, onCheckout }: Props) 
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
+  useEffect(() => {
+    if (!supabase) return;
+    supabase.auth.getUser().then(({ data }) => {
+      const u = data?.user;
+      if (u) {
+        setUser({
+          name: (u.user_metadata?.full_name as string) || u.email?.split('@')[0] || 'Customer',
+          email: u.email,
+          phone: u.phone,
+          provider: u.app_metadata?.provider === 'google' ? 'Google' : 'Email',
+        });
+      }
+    });
+  }, [supabase]);
+
+  async function handleGoogleLogin() {
+    setError('');
+    if (!supabase) return setError('Supabase public keys are not configured in Vercel.');
+    setLoading(true);
+    const { error: err } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: window.location.origin },
+    });
+    if (err) {
+      setError(err.message);
+      setLoading(false);
+    }
+  }
   async function handleEmailAuth(e: React.FormEvent) {
     e.preventDefault();
     setError('');
@@ -199,7 +227,22 @@ export default function CustomerAccount({ orders, onTrack, onCheckout }: Props) 
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-stone-900">Customer Login</h1>
           <p className="text-xs text-stone-500 mt-1">Sign in with WhatsApp, Phone SMS, or Email</p>
         </div>
-
+<button
+          type="button"
+          disabled={loading}
+          onClick={handleGoogleLogin}
+          className="w-full py-3 px-4 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-800 font-semibold text-sm flex items-center justify-center gap-2.5 shadow-xs transition"
+        >
+          <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z" />
+            <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.8-2.1-6.8-5H1.2v3.1C3.2 21.3 7.3 24 12 24z" />
+            <path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.2C.4 8.2 0 10 0 12s.4 3.8 1.2 5.4l4-3.1z" />
+            <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.6l4 3.1c1-2.9 3.6-4.9 6.8-4.9z" />
+          </svg>
+          Continue with Google
+        </button>
+        <div className="text-center text-[11px] uppercase tracking-wider text-stone-400">or sign in with</div>
+        
         <div className="grid grid-cols-3 gap-1.5 bg-cream p-1.5 rounded-2xl border border-stone-200">
           {([['whatsapp', 'WhatsApp', MessageCircle], ['phone', 'Phone', Phone], ['email', 'Email', Mail]] as const).map(([id, label, Icon]) => (
             <button
