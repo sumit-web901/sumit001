@@ -20,7 +20,6 @@ interface Props {
   onCheckout: () => void;
   onLogout?: () => void;
 }
-}
 
 export default function CustomerAccount({ orders, onTrack, onCheckout, onLogout }: Props) {
   const supabase = useMemo(() => {
