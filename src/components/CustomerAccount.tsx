@@ -276,10 +276,6 @@ export default function CustomerAccount({ orders, onTrack, onCheckout }: Props) 
             </button>
           </form>
         )}
-
-<button type="submit" disabled={loading} className="w-full py-3 rounded-xl bg-forest-700 hover:bg-forest-800 disabled:opacity-50 text-white font-bold text-sm">
-              {loading ? 'Please wait...' : isSignup ? 'Create Account with Email' : 'Sign In with Email'}
-            </button>
         
         {method === 'phone' && (
           <form onSubmit={otpSent ? handlePhoneVerifyOtp : handlePhoneSendOtp} className="space-y-3.5">
@@ -304,6 +300,9 @@ export default function CustomerAccount({ orders, onTrack, onCheckout }: Props) 
             <input required type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
             <input required type="password" minLength={6} value={password} onChange={e => setPassword(e.target.value)} placeholder="Password (min 6 characters)" className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
             <button type="button" onClick={() => setIsSignup(!isSignup)} className="w-full text-xs font-semibold text-forest-700 underline">
+              <button type="submit" disabled={loading} className="w-full py-3 rounded-xl bg-forest-700 hover:bg-forest-800 disabled:opacity-50 text-white font-bold text-sm">
+              {loading ? 'Please wait...' : isSignup ? 'Create Account with Email' : 'Sign In with Email'}
+            </button>
               {isSignup ? 'Already have an account? Sign In' : 'New customer? Create Account'}
             </button>
             
