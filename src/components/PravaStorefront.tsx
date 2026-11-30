@@ -999,11 +999,15 @@ export default function PravaStorefront() {
           </div>
         )}
 
-        {(route === 'story' || route === 'quality' || route === 'contact' || route === 'account') && (
-          <div className="max-w-4xl mx-auto px-4 py-12">
-            <div className="bg-white rounded-3xl p-8 border border-stone-200 space-y-4">
-              <h1 className="font-display text-3xl font-bold text-stone-900">
-               {route === 'account' && (
+       {route === 'account' && (
+          <CustomerAccount
+            orders={orders}
+            onTrack={(id) => { setTrackId(id); setTrackedOrder(orders.find(o => o.id === id) || null); setRoute('track'); }}
+            onCheckout={() => setRoute('checkout')}
+          />
+        )}
+
+        {route === 'account' && (
           <CustomerAccount
             orders={orders}
             onTrack={(id) => { setTrackId(id); setTrackedOrder(orders.find(o => o.id === id) || null); setRoute('track'); }}
@@ -1012,9 +1016,23 @@ export default function PravaStorefront() {
         )}
 
         {(route === 'story' || route === 'quality' || route === 'contact') && (
+          <div className="max-w-4xl mx-auto px-4 py-12">
+            <div className="bg-white rounded-3xl p-8 border border-stone-200 space-y-4">
+              <h1 className="font-display text-3xl font-bold text-stone-900">
+                {route === 'story' ? 'Rooted in Tradition, Delivered with Care' : route === 'quality' ? 'Our Quality Promise' : route === 'contact' ? 'Contact Prava Farms' : 'Customer Account'}
+              </h1>
+              <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
+                {route === 'contact'
+                  ? 'Reach our Patna care team at care@pravafarms.in or +91 612 400 8820 (Boring Road, Patna, Bihar 800001).'
+                  : 'Prava Farms partners directly with Bihar farming families to bring single-origin Sonachur Chura, aromatic Katarni flattened rice, roasted fry chuda, and heirloom grains hygienically to modern Indian kitchens.'}
+              </p>
+              <button type="button" onClick={() => setRoute('shop')} className="px-6 py-2.5 rounded-full bg-forest-700 text-white text-sm font-semibold">Explore Products</button>
             </div>
+          </div>
         )}
       </main>
+
+
 
       {/* Footer */}
       <footer className="bg-forest-900 text-stone-300 mt-14 py-12">
