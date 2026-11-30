@@ -1006,15 +1006,6 @@ export default function PravaStorefront() {
             onCheckout={() => setRoute('checkout')}
           />
         )}
-
-        {route === 'account' && (
-          <CustomerAccount
-            orders={orders}
-            onTrack={(id) => { setTrackId(id); setTrackedOrder(orders.find(o => o.id === id) || null); setRoute('track'); }}
-            onCheckout={() => setRoute('checkout')}
-          />
-        )}
-
         {(route === 'story' || route === 'quality' || route === 'contact') && (
           <div className="max-w-4xl mx-auto px-4 py-12">
             <div className="bg-white rounded-3xl p-8 border border-stone-200 space-y-4">
