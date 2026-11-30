@@ -27,7 +27,7 @@ export default function CustomerAccount({ orders, onTrack, onCheckout }: Props) 
     return url && key ? createClient(url, key) : null;
   }, []);
 
-  const [method, setMethod] = useState<'email' | 'phone' | 'whatsapp'>('whatsapp');
+  const [method, setMethod] = useState<'email' | 'phone' | 'whatsapp'>('email');
   const [user, setUser] = useState<{ name: string; email?: string; phone?: string; provider: string } | null>(null);
 
   const [email, setEmail] = useState('');
@@ -63,6 +63,14 @@ export default function CustomerAccount({ orders, onTrack, onCheckout }: Props) 
     }
   }
 
+  async function handleForgotPassword() {
+    setError('');
+    setMessage('');
+    if (!supabase || !email) return setError('Enter your email address first.');
+    const { error: err } = await supabase.auth.resetPasswordForEmail(email);
+    if (err) setError(err.message);
+    else setMessage('Password reset link sent to your email!');
+  }
   async function handlePhoneSendOtp(e: React.FormEvent) {
     e.preventDefault();
     setError('');
@@ -226,6 +234,10 @@ export default function CustomerAccount({ orders, onTrack, onCheckout }: Props) 
           </form>
         )}
 
+<button type="submit" disabled={loading} className="w-full py-3 rounded-xl bg-forest-700 hover:bg-forest-800 disabled:opacity-50 text-white font-bold text-sm">
+              {loading ? 'Please wait...' : isSignup ? 'Create Account with Email' : 'Sign In with Email'}
+            </button>
+        
         {method === 'phone' && (
           <form onSubmit={otpSent ? handlePhoneVerifyOtp : handlePhoneSendOtp} className="space-y-3.5">
             <div>
@@ -257,6 +269,11 @@ export default function CustomerAccount({ orders, onTrack, onCheckout }: Props) 
           </form>
         )}
 
+        {!isSignup && (
+              <button type="button" onClick={handleForgotPassword} className="w-full text-xs text-stone-500 hover:text-forest-700">
+                Forgot password? Send reset link
+              </button>
+            )}
         <div className="pt-4 border-t border-stone-200 text-center">
           <button type="button" onClick={onCheckout} className="text-xs font-semibold text-stone-600 hover:text-forest-700">
             Or continue as Guest Checkout →
