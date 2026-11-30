@@ -266,14 +266,15 @@ export default function CustomerAccount({ orders, onTrack, onCheckout }: Props) 
             <button type="button" onClick={() => setIsSignup(!isSignup)} className="w-full text-xs font-semibold text-forest-700 underline">
               {isSignup ? 'Already have an account? Sign In' : 'New customer? Create Account'}
             </button>
-          </form>
-        )}
-
+            
         {!isSignup && (
               <button type="button" onClick={handleForgotPassword} className="w-full text-xs text-stone-500 hover:text-forest-700">
                 Forgot password? Send reset link
               </button>
             )}
+          </form>
+        )}
+
         <div className="pt-4 border-t border-stone-200 text-center">
           <button type="button" onClick={onCheckout} className="text-xs font-semibold text-stone-600 hover:text-forest-700">
             Or continue as Guest Checkout →
