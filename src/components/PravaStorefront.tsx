@@ -252,9 +252,7 @@ const INITIAL_COUPONS: Coupon[] = [
 const INITIAL_ORDERS: Order[] = [
   {
     const INITIAL_ORDERS: Order[] = [];
-  },
-];
-
+ 
 function formatINR(n: number) {
   return '₹' + Math.round(n || 0).toLocaleString('en-IN');
 }
