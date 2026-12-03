@@ -492,14 +492,25 @@ const [trackedOrder, setTrackedOrder] = useState<Order | null>(null);
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Announcement Bar */}
-      <div className="bg-forest-800 text-cream text-xs sm:text-sm py-2 px-4">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-center font-medium">
-          <span className="inline-flex items-center gap-1.5"><Truck className="w-3.5 h-3.5 text-gold-400" /> Free delivery on orders above ₹499</span>
-          <span className="hidden sm:inline text-forest-300">•</span>
-          <span className="inline-flex items-center gap-1.5"><Leaf className="w-3.5 h-3.5 text-gold-400" /> Farm-Fresh Bihar Harvest Quality Promise</span>
-          <span className="hidden md:inline text-forest-300">•</span>
-          <span className="hidden md:inline-flex items-center gap-1.5"><Tag className="w-3.5 h-3.5 text-gold-400" /> Use <strong className="text-gold-400">PRAVA10</strong> for 10% off</span>
+     {/* Announcement Bar (Smooth Moving Ticker) */}
+      <div className="bg-forest-800 text-cream text-xs sm:text-sm py-2 overflow-hidden">
+        <div className="animate-marquee flex items-center gap-10 whitespace-nowrap font-medium">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex items-center gap-8 pr-8">
+              <span className="inline-flex items-center gap-1.5">
+                <Truck className="w-3.5 h-3.5 text-gold-400" /> Free delivery on orders above ₹499
+              </span>
+              <span className="text-forest-300">•</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Leaf className="w-3.5 h-3.5 text-gold-400" /> Farm-Fresh Bihar Harvest Quality Promise
+              </span>
+              <span className="text-forest-300">•</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Tag className="w-3.5 h-3.5 text-gold-400" /> Use <strong className="text-gold-400">PRAVA10</strong> for 10% off your first order
+              </span>
+              <span className="text-forest-300">•</span>
+            </div>
+          ))}
         </div>
       </div>
 
