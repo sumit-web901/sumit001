@@ -416,10 +416,10 @@ const [trackedOrder, setTrackedOrder] = useState<Order | null>(null);
     setCart([]);
     setAppliedCoupon('');
     fetch('/api/orders/notify', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(newOrder),
-    }).catch(() => {});
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(newOrder),
+}).catch(() => {});
     setRoute('confirmation');
     notify(`Order ${orderId} confirmed!`);
   }
