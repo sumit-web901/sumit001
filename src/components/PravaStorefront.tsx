@@ -257,7 +257,23 @@ function formatINR(n: number) {
 
 export default function PravaStorefront() {
   const [route, setRoute] = useState<'home' | 'shop' | 'product' | 'cart' | 'checkout' | 'confirmation' | 'track' | 'account' | 'admin' | 'story' | 'quality' | 'contact'>('home');
-  useEffect(() => {
+  const [mobileMenu, setMobileMenu] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+
+  const [showLaunchPopup, setShowLaunchPopup] = useState(true);
+  const [notifyEmail, setNotifyEmail] = useState('');
+  
+  const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
+  const [cart, setCart] = useState<CartItem[]>([]);
+  const [coupons, setCoupons] = useState<Coupon[]>(INITIAL_COUPONS);
+  const [orders, setOrders] = useState<Order[]>(INITIAL_ORDERS);
+
+  const [selectedWeights, setSelectedWeights] = useState<Record<string, number>>({});
+  const [activeProductId, setActiveProductId] = useState<string>(INITIAL_PRODUCTS[0].id);
+  const [pdpQty, setPdpQty] = useState(1); 
+  const [pdpImgIdx, setPdpImgIdx] = useState(0);
+  useEffect(() => { setPdpImgIdx(0); }, [activeProductId]);
+useEffect(() => {
     const validRoutes = ['home', 'shop', 'product', 'cart', 'checkout', 'confirmation', 'track', 'account', 'admin', 'story', 'quality', 'contact'] as const;
     const h = window.location.hash.replace('#', '');
     if ((validRoutes as readonly string[]).includes(h)) {
@@ -280,23 +296,6 @@ export default function PravaStorefront() {
       sessionStorage.setItem('prava_active_product', activeProductId);
     } catch {}
   }, [activeProductId]);
-  const [mobileMenu, setMobileMenu] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
-
-  const [showLaunchPopup, setShowLaunchPopup] = useState(true);
-  const [notifyEmail, setNotifyEmail] = useState('');
-  
-  const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const [coupons, setCoupons] = useState<Coupon[]>(INITIAL_COUPONS);
-  const [orders, setOrders] = useState<Order[]>(INITIAL_ORDERS);
-
-  const [selectedWeights, setSelectedWeights] = useState<Record<string, number>>({});
-  const [activeProductId, setActiveProductId] = useState<string>(INITIAL_PRODUCTS[0].id);
-  const [pdpQty, setPdpQty] = useState(1); 
-  const [pdpImgIdx, setPdpImgIdx] = useState(0);
-  useEffect(() => { setPdpImgIdx(0); }, [activeProductId]);
-
   const [categoryFilter, setCategoryFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('popular');
