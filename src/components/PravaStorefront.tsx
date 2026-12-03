@@ -415,6 +415,11 @@ const [trackedOrder, setTrackedOrder] = useState<Order | null>(null);
     setTrackMobile(checkout.mobile);
     setCart([]);
     setAppliedCoupon('');
+    fetch('/api/orders/notify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(newOrder),
+    }).catch(() => {});
     setRoute('confirmation');
     notify(`Order ${orderId} confirmed!`);
   }
