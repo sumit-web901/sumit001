@@ -1,4 +1,5 @@
-'use client';
+admin
+  'use client';
 
 import React, { useMemo, useState, useEffect } from 'react';
 import {
@@ -290,6 +291,10 @@ const [trackMobile, setTrackMobile] = useState('');
 const [trackedOrder, setTrackedOrder] = useState<Order | null>(null);
 
   const [adminAuthed, setAdminAuthed] = useState(false);
+  const [adminEmailInput, setAdminEmailInput] = useState('');
+  const [adminPasswordInput, setAdminPasswordInput] = useState('');
+  const [adminLoginErr, setAdminLoginErr] = useState('');
+  const [adminLoggingIn, setAdminLoggingIn] = useState(false);
   const [adminTab, setAdminTab] = useState<'overview' | 'products' | 'orders' | 'coupons'>('overview');
   const [newProd, setNewProd] = useState({ name: '', category: 'Sonachur Chura', shortDesc: '', mrp: 220, price: 179, stock: 40 });
 
@@ -936,10 +941,66 @@ const [trackedOrder, setTrackedOrder] = useState<Order | null>(null);
         {route === 'admin' && (
           <div className="max-w-6xl mx-auto px-4 py-10">
             {!adminAuthed ? (
-              <div className="max-w-md mx-auto bg-white rounded-3xl p-8 border border-stone-200 space-y-4">
-                <h1 className="font-display text-2xl font-bold text-center">Prava Farms Admin Portal</h1>
-                <button type="button" onClick={() => setAdminAuthed(true)} className="w-full py-3 rounded-xl bg-forest-800 text-white font-bold text-sm">Enter Admin Dashboard</button>
-              </div>
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  setAdminLoginErr('');
+                  setAdminLoggingIn(true);
+                  try {
+                    const res = await fetch('/api/admin/login', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ email: adminEmailInput, password: adminPasswordInput }),
+                    });
+                    const data = await res.json();
+                    if (res.ok && data.ok) {
+                      setAdminAuthed(true);
+                      setAdminPasswordInput('');
+                      notify('Signed in to Prava Farms Admin');
+                    } else {
+                      setAdminLoginErr(data.error || 'Invalid credentials');
+                    }
+                  } catch {
+                    setAdminLoginErr('Unable to verify login. Please try again.');
+                  } finally {
+                    setAdminLoggingIn(false);
+                  }
+                }}
+                className="max-w-md mx-auto bg-white rounded-3xl p-8 border border-stone-200 shadow-sm space-y-4"
+              >
+                <div className="text-center">
+                  <h1 className="font-display text-2xl font-bold text-stone-900">Prava Farms Admin Login</h1>
+                  <p className="text-xs text-stone-500 mt-1">Authorized store administrators only</p>
+                </div>
+                {adminLoginErr && (
+                  <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
+                    {adminLoginErr}
+                  </div>
+                )}
+                <input
+                  type="email"
+                  required
+                  value={adminEmailInput}
+                  onChange={(e) => setAdminEmailInput(e.target.value)}
+                  placeholder="Admin Email"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm outline-none focus:border-forest-700"
+                />
+                <input
+                  type="password"
+                  required
+                  value={adminPasswordInput}
+                  onChange={(e) => setAdminPasswordInput(e.target.value)}
+                  placeholder="Admin Password"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm outline-none focus:border-forest-700"
+                />
+                <button
+                  type="submit"
+                  disabled={adminLoggingIn}
+                  className="w-full py-3 rounded-xl bg-forest-800 hover:bg-forest-900 disabled:opacity-50 text-white font-bold text-sm transition"
+                >
+                  {adminLoggingIn ? 'Verifying...' : 'Sign In to Admin Dashboard'}
+                </button>
+              </form>
             ) : (
               <div className="space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
