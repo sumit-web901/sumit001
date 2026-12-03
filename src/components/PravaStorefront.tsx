@@ -260,6 +260,9 @@ export default function PravaStorefront() {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
+  const [showLaunchPopup, setShowLaunchPopup] = useState(true);
+  const [notifyEmail, setNotifyEmail] = useState('');
+  
   const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [coupons, setCoupons] = useState<Coupon[]>(INITIAL_COUPONS);
@@ -1055,7 +1058,65 @@ const [trackedOrder, setTrackedOrder] = useState<Order | null>(null);
           </div>
         </div>
       </footer>
+{showLaunchPopup && route === 'home' && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="relative bg-cream rounded-3xl max-w-md w-full p-7 sm:p-8 border-2 border-forest-700/20 shadow-2xl text-center space-y-4">
+            <button
+              type="button"
+              onClick={() => setShowLaunchPopup(false)}
+              aria-label="Close popup"
+              className="absolute top-4 right-4 p-1.5 rounded-full text-stone-500 hover:bg-stone-200/70 transition"
+            >
+              <X className="w-5 h-5" />
+            </button>
 
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-forest-800 text-gold-400 text-xs font-bold uppercase tracking-widest">
+              <Sprout className="w-3.5 h-3.5" /> Coming Soon
+            </div>
+
+            <h2 className="font-display text-3xl font-bold text-forest-900 leading-tight">
+              Prava Farms is Launching Soon!
+            </h2>
+
+            <p className="text-sm text-stone-600 leading-relaxed">
+              We’re preparing fresh Bihar harvests of authentic <strong>Sonachur Chura</strong>, <strong>Katarni Rice</strong>, and traditional staples. Leave your email for early access and <strong>10% OFF</strong> on launch day.
+            </p>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                setNotifyEmail('');
+                setShowLaunchPopup(false);
+                notify('You are on the Prava Farms launch list! Use code PRAVA10.');
+              }}
+              className="space-y-2.5 pt-1"
+            >
+              <input
+                type="email"
+                required
+                value={notifyEmail}
+                onChange={(e) => setNotifyEmail(e.target.value)}
+                placeholder="Enter your email address"
+                className="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-sm outline-none focus:border-forest-700"
+              />
+              <button
+                type="submit"
+                className="w-full py-3 rounded-xl bg-forest-700 hover:bg-forest-800 text-white font-bold text-sm transition"
+              >
+                Notify Me at Launch
+              </button>
+            </form>
+
+            <button
+              type="button"
+              onClick={() => setShowLaunchPopup(false)}
+              className="text-xs font-semibold text-stone-500 hover:text-forest-700 underline"
+            >
+              Continue to Store Preview →
+            </button>
+          </div>
+        </div>
+      )}
       {toast && (
         <div className="fixed bottom-5 right-5 z-50 bg-forest-800 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium">{toast}</div>
       )}
