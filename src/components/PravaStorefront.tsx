@@ -257,6 +257,29 @@ function formatINR(n: number) {
 
 export default function PravaStorefront() {
   const [route, setRoute] = useState<'home' | 'shop' | 'product' | 'cart' | 'checkout' | 'confirmation' | 'track' | 'account' | 'admin' | 'story' | 'quality' | 'contact'>('home');
+  useEffect(() => {
+    const validRoutes = ['home', 'shop', 'product', 'cart', 'checkout', 'confirmation', 'track', 'account', 'admin', 'story', 'quality', 'contact'] as const;
+    const h = window.location.hash.replace('#', '');
+    if ((validRoutes as readonly string[]).includes(h)) {
+      setRoute(h as typeof route);
+    }
+    try {
+      const savedProd = sessionStorage.getItem('prava_active_product');
+      if (savedProd) setActiveProductId(savedProd);
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    if (!window.location.hash.includes('access_token')) {
+      window.history.replaceState(null, '', route === 'home' ? window.location.pathname : `#${route}`);
+    }
+  }, [route]);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('prava_active_product', activeProductId);
+    } catch {}
+  }, [activeProductId]);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
